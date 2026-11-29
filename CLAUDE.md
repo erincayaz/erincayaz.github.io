@@ -36,7 +36,7 @@ There are no tests, linter or formatter. Verify changes by running `npm run buil
 
 - **Posts** live in `posts/` as `YYYY-MM-DD-slug.md`. The date and slug come from the filename. Frontmatter (`title`, `date`, `slug`, `draft: true`) is optional and overrides them. Frontmatter is a minimal hand-rolled `key: value` parser, not YAML, so no lists or nesting. A post with no date at all fails the build on purpose. `draft: true` skips a post.
 - **Output URLs** are `/posts/<slug>/` (written as `dist/posts/<slug>/index.html`). Don't change URL shapes lightly, since published links shouldn't break.
-- **Site settings** (title, bio, GitHub link) are the `site` object at the top of `src/build.js`. This is the config, so edit it there.
+- **Site settings** (title, bio, GitHub link, email) are the `site` object at the top of `src/build.js`. This is the config, so edit it there.
 - **Bio/intro shows on the homepage only**, not on post pages.
 - **Template** uses `{{root}}` for relative paths (`""` on home, `"../../"` on posts). Keep links relative so the site works regardless of base path. All interpolated text goes through `escapeHtml`.
 - **Styling** is plain CSS with custom properties in `:root` and a `prefers-color-scheme: dark` override. Reuse the existing variables for new colors, keep the dark-mode variants in sync, and keep the narrow single-column, serif, readable look. No external fonts or CDNs.
