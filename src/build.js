@@ -4,8 +4,9 @@ import { marked } from "marked";
 // ---- Site settings: edit these ----
 const site = {
   title: "Erinç Ayaz",
-  bio: "Welcome to my piece on the internet. I am Erinc, a software developer who also likes " +
-  "to write and create random projects.",
+  bio: "Welcome to my piece on the internet. I am Erinc, a software developer, creator of random tools " +
+  "and projects and I also write. I opened this blog to share what I write. I hope you enjoy your time here, " +
+  "have a nice day",
   github: "https://github.com/erincayaz",
 };
 
