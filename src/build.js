@@ -4,7 +4,12 @@ import { marked } from "marked";
 // ---- Site settings: edit these ----
 const site = {
   title: "Erinç Ayaz",
-  bio: "Hello, I am Erinc. I write, make things, experience and repeat.",
+  // One string per paragraph
+  bio: [
+    "Hello, I am Erinc. I read, watch, socialize, write, make things, exercise, and repeat.",
+    "I try to understand what the hell is going on in life and how to live my life better based on " +
+      "what I understand. I sometimes fail, sometimes succeed, but always try my best to move forward.",
+  ],
   github: "https://github.com/erincayaz",
   email: "erincayaz852@gmail.com",
 };
@@ -34,7 +39,7 @@ const formatDate = (iso) =>
 
 const template = readFileSync("src/template.html", "utf8");
 // Bio + GitHub and mail links, shown on the home page only
-const intro = `    <p>${escapeHtml(site.bio)}</p>
+const intro = `${site.bio.map((p) => `    <p>${escapeHtml(p)}</p>`).join("\n")}
     <p><a href="${escapeHtml(site.github)}">GitHub</a> · <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></p>`;
 
 const render = ({ title, content, root, showIntro = false }) =>
