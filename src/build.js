@@ -65,6 +65,7 @@ write(`${OUT_DIR}/seviyor-musun/index.html`, readFileSync("src/seviyor-musun.htm
 // Unlinked pages for the Rubber Duck Explains channel, copied as-is
 write(`${OUT_DIR}/rubber-duck/index.html`, readFileSync("src/rubber-duck/index.html", "utf8"));
 write(`${OUT_DIR}/rubber-duck/privacy/index.html`, readFileSync("src/rubber-duck/privacy.html", "utf8"));
+write(`${OUT_DIR}/rubber-duck/stats/index.html`, readFileSync("src/rubber-duck/stats.html", "utf8"));
 
 const posts = [];
 for (const file of readdirSync(POSTS_DIR).filter((f) => f.endsWith(".md"))) {

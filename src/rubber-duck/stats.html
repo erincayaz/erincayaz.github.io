@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Channel stats · Rubber Duck Explains</title>
+<meta name="description" content="Live view counts of the Rubber Duck Explains videos on Instagram, YouTube and TikTok.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1117);--ink:light-dark(#14171c,#f0f6fc);--soft:light-dark(#5b626d,#9aa4b0);--line:light-dark(#e3e5e8,#2b323b);--ig:light-dark(#257de0,#338ced);--yt:light-dark(#f47230,#e76624);--tt:light-dark(#00b894,#00a888);--grey:light-dark(#8b929c,#7d8794)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.top{background:#ffd33d;color:#14171c;overflow:hidden}
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,26vw,310px);gap:24px;align-items:end}
+.top svg{width:100%;display:block;margin-bottom:calc(-1*clamp(24px,4vw,52px) - 14px)}
+h1{font-weight:800;font-size:clamp(28px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 14px;text-wrap:balance}
+h2{font-weight:800;font-size:24px;line-height:1.2;margin:0 0 4px}
+p{margin:0}.when{font-weight:600;font-size:14px}.lead{max-width:52ch;font-size:17px}.lead a{color:inherit}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fig b{display:block;font-size:clamp(28px,4vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.02em}.fig span,.note{color:var(--soft);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,5vw,64px)}
+section+section{border-top:1px solid var(--line)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:10px 0 14px}.key i,.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.row{margin:0 0 14px}.row .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px}.row .lab b{font-weight:600}
+.bar{display:flex;gap:2px;height:18px;margin-top:4px}.bar i{display:block;height:100%;min-width:2px}.bar i:last-child{border-radius:0 4px 4px 0}
+[data-tip]{cursor:default}#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:6px;max-width:260px;white-space:pre-line}#tip[hidden]{display:none}
+svg text{fill:var(--soft);font:13px system-ui,sans-serif}#line{width:100%;height:230px;display:block}
+.scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}.name{text-align:left;white-space:normal;min-width:150px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top .in{grid-template-columns:minmax(0,1fr)}.top svg{width:170px;justify-self:end;margin-top:-14px}.name{position:sticky;left:0;background:var(--bg);min-width:0;width:36vw}}
+</style></head><body>
+<header class="top band"><div class="in"><div><p class="when" id="when">Loading the numbers</p><h1 id="head">Rubber Duck Explains</h1><p class="lead">Every number behind <a href="../">Rubber Duck Explains</a>, a channel of short software engineering videos. Collected automatically from <a href="https://www.instagram.com/rubberduckexplains">Instagram</a>, <a href="https://www.youtube.com/@rubberduckexplains">YouTube</a> and <a href="https://www.tiktok.com/@rubberduckexplains">TikTok</a>.</p></div>
+<svg viewBox="20 20 280 268" role="img" aria-label="Rubber duck wearing headphones"><path d="M40 200Q20 150 72 172Q110 150 190 168Q270 180 250 232Q228 285 140 282Q55 280 40 200Z" fill="#fff3c0"/><path d="M90 208Q140 190 182 222Q150 258 100 240Z" fill="#f2b90f"/><circle cx="180" cy="110" r="72" fill="#fff3c0"/><path d="M232 112Q292 104 290 124Q270 138 232 132Z" fill="#ff8a3d"/><path d="M232 138Q262 142 280 134Q262 164 232 150Z" fill="#e56a1f"/><circle cx="204" cy="92" r="13" fill="#0d1117"/><circle cx="208" cy="87" r="4.5" fill="#fff"/><path d="M112 112Q108 26 180 30Q224 34 240 66" fill="none" stroke="#14171c" stroke-width="13" stroke-linecap="round"/><rect x="96" y="94" width="36" height="58" rx="16" fill="#257de0"/></svg></div></header>
+<section class="band"><div class="in figs" id="figs"></div></section>
+<section class="band"><div class="in two"><div><h2>Which videos get watched?</h2><p class="note">All three platforms together, most watched first</p><div class="key" id="key"></div><div id="bars"></div></div>
+<div><h2>How many leave in 3 seconds?</h2><p class="note">Skip rate on Instagram. Lower is better: it shows how well the opening works</p><div id="skips" style="margin-top:18px"></div></div></div></section>
+<section class="band"><div class="in"><h2>How do total views grow?</h2><p class="note">All videos on all three platforms</p><svg id="line" role="img" aria-label="Total views over time"></svg></div></section>
+<section class="band"><div class="in"><h2>All the numbers</h2><p class="note">In brackets: the gain since the earlier count. Skip rate, watch time, saves and shares are from Instagram</p><div class="scroll"><table><thead><tr><th class="name">Video</th><th>Posted</th><th>Instagram</th><th>YouTube</th><th>TikTok</th><th>Skip rate</th><th>Avg. watch</th><th>Saves</th><th>Shares</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+<div id="tip" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),P=[['instagram','Instagram','--ig'],['youtube','YouTube','--yt'],['tiktok','TikTok','--tt']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>x==null?'–':Number(x).toLocaleString('en-US');
+const date=(s,o)=>new Date(s).toLocaleString('en-US',o),full={day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'};
+const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0),shotSum=s=>Object.values(s.views).reduce((a,v)=>a+sum(v),0);
+const show=d=>{
+ const last=d.snapshots.at(-1),old=d.snapshots.find(s=>s.at===d.since),all=shotSum(last),V=d.videos.map(v=>({...v,sum:P.reduce((a,[p])=>a+(v[p]?.views||0),0)}));
+ const late=Date.now()-new Date(d.updated)>36*36e5;
+ $('when').textContent='Updated '+date(d.updated,full)+(late?' (the next update is late)':'');
+ $('head').textContent=`${n(V.length)} videos, ${n(all)} views`;
+ const fig=(v,o,l)=>`<div class="fig"><b>${n(v)}</b><span>${l}${o==null?'':v===o?', no change':', '+(v>o?'+':'−')+n(Math.abs(v-o))}</span></div>`;
+ $('figs').innerHTML=fig(all,old&&shotSum(old),'total views')+P.map(([p,l])=>fig(last.followers[p],old?.followers[p],l+(p==='youtube'?' subscribers':' followers'))).join('')+(old?`<p class="note" style="grid-column:1/-1">Changes are since ${date(old.at,full)}</p>`:'');
+ $('key').innerHTML=P.map(([,l,c])=>`<span><i style="background:var(${c})"></i>${l}</span>`).join('');
+ const top=[...V].sort((a,b)=>b.sum-a.sum),max=top[0]?.sum||1;
+ $('bars').innerHTML=top.map(v=>`<div class="row" data-tip="${esc(v.title+'\n'+P.map(([p,l])=>l+': '+n(v[p]?.views)).join('\n'))}"><div class="lab"><span>${esc(v.title)}</span><b>${n(v.sum)}</b></div><div class="bar">${P.filter(([p])=>v[p]?.views).map(([p,,c])=>`<i style="width:${100*v[p].views/max}%;background:var(${c})"></i>`).join('')}</div></div>`).join('');
+ const sk=V.filter(v=>v.instagram?.skip&&v.instagram.views>=30).sort((a,b)=>a.instagram.skip-b.instagram.skip);
+ $('skips').innerHTML=sk.map(v=>`<div class="row" data-tip="${esc(v.title+'\nSkip rate: '+n(v.instagram.skip)+'%\nAverage watch: '+n(v.instagram.watch)+' s\nInstagram views: '+n(v.instagram.views))}"><div class="lab"><span>${esc(v.title)}</span><b>${n(Math.round(v.instagram.skip))}%</b></div><div class="bar"><i style="width:${v.instagram.skip}%;background:var(--grey)"></i></div></div>`).join('')||'<p class="note">Not enough data yet</p>';
+ const cell=(v,p)=>{if(!v[p])return'–';const g=old?v[p].views-(old.views[v.id]?.[p]||0):0;return n(v[p].views)+(g>0?` (+${n(g)})`:'')};
+ $('rows').innerHTML=V.map(v=>`<tr><td class="name">${esc(v.title)}</td><td>${date(v.published,{day:'numeric',month:'short'})}</td>${P.map(([p])=>`<td>${cell(v,p)}</td>`).join('')}<td>${v.instagram?.skip?n(v.instagram.skip)+'%':'–'}</td><td>${v.instagram?.watch?n(v.instagram.watch)+' s':'–'}</td><td>${n(v.instagram?.saved)}</td><td>${n(v.instagram?.shares)}</td></tr>`).join('');
+ const S=d.snapshots.map(s=>[+new Date(s.at),shotSum(s)]),draw=()=>{
+  const w=$('line').clientWidth,h=230,l=48,r=58,t=16,b=30,x0=S[0][0],x1=S.at(-1)[0],lo=0,raw=S.at(-1)[1]*1.1/4,m=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].find(k=>k*m>=raw)*m,hi=step*4;
+  const X=v=>l+(v-x0)/(x1-x0||1)*(w-l-r),Y=v=>h-b-(v-lo)/(hi-lo)*(h-t-b),pts=S.map(([a,c])=>X(a)+','+Y(c)).join(' ');
+  $('line').innerHTML=[0,1,2,3,4].map(i=>`<line x1="${l}" x2="${w-r}" y1="${Y(i*step)}" y2="${Y(i*step)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(i*step)+4}" text-anchor="end">${n(i*step)}</text>`).join('')+`<polygon points="${X(x0)},${Y(0)} ${pts} ${X(x1)},${Y(0)}" fill="var(--ig)" opacity=".1"/><polyline points="${pts}" fill="none" stroke="var(--ig)" stroke-width="2" stroke-linejoin="round"/>`+S.map(([a,c])=>`<g data-tip="${esc(date(a,full)+'\n'+n(c)+' views')}"><circle cx="${X(a)}" cy="${Y(c)}" r="13" fill="transparent"/><circle cx="${X(a)}" cy="${Y(c)}" r="${S.length>40?0:4}" fill="var(--ig)" stroke="var(--bg)" stroke-width="2"/></g>`).join('')+`<text x="${X(x1)+9}" y="${Y(S.at(-1)[1])+5}" style="fill:var(--ink);font-weight:600">${n(S.at(-1)[1])}</text><text x="${l}" y="${h-6}">${date(x0,{day:'numeric',month:'short'})}</text><text x="${w-r}" y="${h-6}" text-anchor="end">${date(x1,{day:'numeric',month:'short'})}</text>`};
+ const ro=new ResizeObserver(draw);ro.observe($('line'));
+};
+const tip=$('tip');addEventListener('pointermove',e=>{const h=e.target.closest?.('[data-tip]');tip.hidden=!h;if(h){tip.textContent=h.dataset.tip;const q=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-q.width-8))+'px';tip.style.top=(e.clientY+16+q.height>innerHeight?e.clientY-q.height-10:e.clientY+16)+'px'}});
+// Written by the collector to its own branch, so new numbers need no new deploy.
+fetch('https://raw.githubusercontent.com/erincayaz/erincayaz.github.io/stats-data/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(show).catch(()=>{$('when').textContent='The numbers could not be loaded. Try again in a minute.'});
+}</script></body></html>
